@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UG RIFAT | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--bg2:#0f0f1a;--bg3:#14142a;--cyan:#00f0ff;--blue:#0066ff;--purple:#a855f7;--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.08);--border:rgba(0,240,255,0.15);--text:#e0e0e0;--text2:#888;--radius:20px}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--cyan) var(--bg)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4{font-family:'Orbitron',sans-serif}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:12px 0;transition:all .4s ease;backdrop-filter:blur(20px);background:rgba(10,10,15,0.8);border-bottom:1px solid transparent}
+.nav.scrolled{border-bottom:1px solid var(--border);background:rgba(10,10,15,0.95)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;transition:all .3s;position:relative}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--cyan);transition:width .3s;border-radius:2px}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,15,0.98);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobile-menu.active{display:flex}
+.mobile-menu a{color:var(--text);text-decoration:none;font-family:'Orbitron',sans-serif;font-size:1.2rem;transition:color .3s}
+.mobile-menu a:hover{color:var(--cyan)}
+.mobile-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--text);font-size:1.8rem;cursor:pointer}
+
+/* SECTIONS */
+section{padding:100px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-title{font-size:clamp(1.6rem,4vw,2.2rem);text-align:center;margin-bottom:60px;position:relative;display:inline-block;width:100%}
+.section-title span{background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-title::after{content:'';display:block;width:60px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--blue));margin:16px auto 0;border-radius:2px}
+
+/* GLASS CARD */
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(12px);transition:all .4s cubic-bezier(.25,.8,.25,1)}
+.glass:hover{background:var(--glass2);border-color:rgba(0,240,255,0.35);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,240,255,0.08),0 0 30px rgba(0,240,255,0.05)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:80px;position:relative}
+.hero-content{position:relative;z-index:2}
+.hero-img-wrap{width:180px;height:180px;margin:0 auto 32px;position:relative;border-radius:50%}
+.hero-img-wrap::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--cyan),var(--blue),var(--purple),var(--cyan));animation:spin 4s linear infinite;filter:blur(2px)}
+.hero-img-wrap::after{content:'';position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(transparent,var(--cyan),transparent);animation:spin 3s linear infinite reverse;opacity:.3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-img{width:180px;height:180px;border-radius:50%;object-fit:cover;position:relative;z-index:2;border:3px solid var(--bg);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pulse-ring{position:absolute;inset:-20px;border-radius:50%;border:2px solid var(--cyan);animation:pulse-r 2.5s ease-out infinite;opacity:0}
+.pulse-ring:nth-child(2){animation-delay:.8s}
+@keyframes pulse-r{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.3);opacity:0}}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:900;background:linear-gradient(135deg,#fff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;letter-spacing:2px}
+.hero .subtitle{font-family:'Rajdhani',sans-serif;font-size:clamp(1rem,3vw,1.3rem);color:var(--cyan);font-weight:600;margin-bottom:8px;letter-spacing:4px;text-transform:uppercase}
+.hero .tagline{color:var(--text2);font-size:.95rem;margin-bottom:36px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:all .35s;position:relative;overflow:hidden;letter-spacing:1px}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#000}
+.btn-primary:hover{box-shadow:0 0 30px rgba(0,240,255,0.4);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan)}
+.btn-outline:hover{background:rgba(0,240,255,0.1);box-shadow:0 0 25px rgba(0,240,255,0.2);transform:translateY(-2px)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);transform:scale(0);animation:ripple-anim .6s linear}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.info-card{padding:28px;text-align:center}
+.info-card .label{font-size:.75rem;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;font-family:'Orbitron',sans-serif}
+.info-card .value{font-size:1.05rem;font-weight:500;word-break:break-all}
+
+/* GAMING SECTION */
+.gaming-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.gaming-img-wrap{position:relative;border-radius:var(--radius);overflow:hidden}
+.gaming-img-wrap::before{content:'';position:absolute;inset:0;border-radius:var(--radius);border:2px solid var(--cyan);z-index:2;animation:border-glow 2s ease-in-out infinite alternate}
+@keyframes border-glow{0%{box-shadow:inset 0 0 20px rgba(0,240,255,0.1),0 0 20px rgba(0,240,255,0.1)}100%{box-shadow:inset 0 0 30px rgba(0,240,255,0.2),0 0 40px rgba(0,240,255,0.15)}}
+.gaming-img{width:100%;border-radius:var(--radius);display:block}
+.gaming-info{display:flex;flex-direction:column;gap:16px}
+.gaming-info .info-row{display:flex;justify-content:space-between;padding:16px 20px;border-radius:14px}
+.gaming-info .info-row .label{color:var(--text2);font-size:.85rem}
+.gaming-info .info-row .val{color:var(--cyan);font-weight:600;font-family:'Rajdhani',sans-serif;font-size:1.05rem}
+
+/* WEAPONS */
+.weapons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.weapon-card{padding:0;overflow:hidden;cursor:pointer;perspective:800px}
+.weapon-card-inner{transition:transform .4s}
+.weapon-card:hover .weapon-card-inner{transform:rotateY(5deg) rotateX(3deg)}
+.weapon-card img{width:100%;height:180px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0}
+.weapon-card .weapon-name{padding:16px;text-align:center;font-family:'Orbitron',sans-serif;font-size:.95rem;position:relative}
+.weapon-card .weapon-name::after{content:'';display:block;width:0;height:2px;background:var(--cyan);margin:8px auto 0;transition:width .4s;border-radius:2px;box-shadow:0 0 10px var(--cyan)}
+.weapon-card:hover .weapon-name::after{width:80%}
+
+/* SOCIAL CARDS */
+.social-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.social-card{padding:32px;text-align:center}
+.social-card i{font-size:2.4rem;margin-bottom:16px;color:var(--cyan);transition:transform .3s}
+.social-card:hover i{transform:scale(1.15) translateY(-4px)}
+.social-card h3{font-size:1.1rem;margin-bottom:4px}
+.social-card .handle{color:var(--cyan);font-size:.9rem;margin-bottom:12px}
+.social-card .stats{color:var(--text2);font-size:.85rem;margin-bottom:16px}
+
+/* FREELANCE */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.skill-badge{padding:10px 24px;border-radius:50px;font-size:.9rem;font-weight:600;animation:badge-pop .5s ease backwards;background:linear-gradient(135deg,rgba(0,240,255,0.1),rgba(0,102,255,0.1));border:1px solid var(--border);position:relative;overflow:hidden}
+.skill-badge::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(0,240,255,0.05),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,100%{transform:translateX(-100%) rotate(45deg)}50%{transform:translateX(100%) rotate(45deg)}}
+@keyframes badge-pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* STUDENT */
+.student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.flip-card{height:180px;perspective:1000px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip-card:hover .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(12px)}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(135deg,rgba(0,240,255,0.08),rgba(0,102,255,0.08))}
+.flip-front .label{color:var(--cyan);font-size:.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;font-family:'Orbitron',sans-serif}
+.flip-front .val{font-size:1.1rem;font-weight:600}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.contact-card{padding:28px;text-align:center}
+.contact-card i{font-size:1.8rem;color:var(--cyan);margin-bottom:12px}
+.contact-form{max-width:500px;margin:40px auto 0}
+.form-group{position:relative;margin-bottom:24px}
+.form-group input,.form-group textarea{width:100%;padding:16px 20px;background:var(--glass);border:1px solid var(--border);border-radius:14px;color:var(--text);font-size:.95rem;font-family:'Inter',sans-serif;outline:none;transition:all .3s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,240,255,0.1)}
+.form-group label{position:absolute;left:20px;top:16px;color:var(--text2);font-size:.9rem;transition:all .3s;pointer-events:none;background:transparent}
+.form-group input:focus~label,.form-group input:not(:placeholder-shown)~label,
+.form-group textarea:focus~label,.form-group textarea:not(:placeholder-shown)~label{top:-10px;left:14px;font-size:.75rem;color:var(--cyan);background:var(--bg);padding:0 6px}
+
+/* VIEWER LIST */
+.viewer-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.viewer-chip{padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:500;background:linear-gradient(135deg,rgba(0,240,255,0.1),rgba(0,102,255,0.08));border:1px solid var(--border);animation:chip-in .4s ease backwards;cursor:default;transition:all .3s}
+.viewer-chip:hover{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,240,255,0.15)}
+@keyframes chip-in{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:48px 36px;max-width:420px;width:90%;text-align:center;animation:modal-in .5s ease}
+@keyframes modal-in{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-box h2{font-size:1.5rem;margin-bottom:8px;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.modal-box p{color:var(--text2);margin-bottom:24px;font-size:.9rem}
+.modal-box input{width:100%;padding:14px 20px;background:var(--glass);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:1rem;outline:none;margin-bottom:8px;transition:border .3s}
+.modal-box input:focus{border-color:var(--cyan)}
+.modal-error{color:#ff4757;font-size:.8rem;margin-bottom:16px;min-height:20px}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--cyan),var(--blue));color:#000;padding:14px 32px;border-radius:50px;font-weight:600;font-family:'Rajdhani',sans-serif;z-index:500;transition:transform .4s cubic-bezier(.68,-.55,.27,1.55);font-size:.95rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{text-align:center;padding:40px 24px;border-top:1px solid var(--border);position:relative}
+footer::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:200px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:footer-glow 3s ease-in-out infinite alternate}
+@keyframes footer-glow{0%{width:100px;opacity:.5}100%{width:300px;opacity:1}}
+.footer-icons{display:flex;gap:20px;justify-content:center;margin-bottom:16px}
+.footer-icons a{color:var(--text2);font-size:1.2rem;transition:all .3s;animation:float 3s ease-in-out infinite}
+.footer-icons a:nth-child(2){animation-delay:.5s}
+.footer-icons a:nth-child(3){animation-delay:1s}
+.footer-icons a:hover{color:var(--cyan);transform:translateY(-3px)}
+
+/* SCROLL ANIMATIONS */
+.anim{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.anim.slide-left{transform:translateX(-60px)}
+.anim.slide-right{transform:translateX(60px)}
+.anim.zoom{transform:scale(.8)}
+.anim.visible{opacity:1;transform:translate(0) scale(1)}
+
+/* ADMIN PANEL */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:2000;display:none;overflow-y:auto;padding:20px}
+.admin-overlay.active{display:block}
+.admin-panel{max-width:700px;margin:0 auto;padding:30px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)}
+.admin-panel h2{font-size:1.4rem;margin-bottom:24px;color:var(--cyan);font-family:'Orbitron',sans-serif}
+.admin-group{margin-bottom:16px}
+.admin-group label{display:block;font-size:.8rem;color:var(--cyan);margin-bottom:6px;font-family:'Orbitron',sans-serif;letter-spacing:1px}
+.admin-group input,.admin-group textarea{width:100%;padding:12px 16px;background:var(--glass);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;outline:none;font-family:'Inter',sans-serif}
+.admin-group input:focus,.admin-group textarea:focus{border-color:var(--cyan)}
+.admin-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+
+/* ADMIN PASS MODAL */
+.admin-pass-modal{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.admin-pass-modal.active{display:flex}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .gaming-grid{grid-template-columns:1fr}
+  .hero-img-wrap{width:140px;height:140px}
+  .hero-img{width:140px;height:140px}
+  section{padding:70px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">UG RIFAT</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#info">About</a></li>
+      <li><a href="#gaming">Gaming</a></li>
+      <li><a href="#weapons">Weapons</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-btn" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()"><i class="fas fa-times"></i></button>
+  <a href="#hero" onclick="toggleMobile()">Home</a>
+  <a href="#info" onclick="toggleMobile()">About</a>
+  <a href="#gaming" onclick="toggleMobile()">Gaming</a>
+  <a href="#weapons" onclick="toggleMobile()">Weapons</a>
+  <a href="#social" onclick="toggleMobile()">Social</a>
+  <a href="#contact" onclick="toggleMobile()">Contact</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAME MODAL -->
+<div class="modal-overlay" id="nameModal">
+  <div class="modal-box">
+    <h2>Welcome</h2>
+    <p>Enter your name to continue</p>
+    <input type="text" id="nameInput" placeholder="Your name..." maxlength="40" autocomplete="off">
+    <div class="modal-error" id="nameError"></div>
+    <button class="btn btn-primary" onclick="submitName()" style="width:100%;justify-content:center">Enter Site</button>
+  </div>
+</div>
+
+<!-- ADMIN PASSWORD MODAL -->
+<div class="admin-pass-modal" id="adminPassModal">
+  <div class="modal-box">
+    <h2>Admin Access</h2>
+    <p>Enter admin password</p>
+    <input type="password" id="adminPassInput" placeholder="Password..." autocomplete="off">
+    <div class="modal-error" id="adminPassError"></div>
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <button class="btn btn-primary" onclick="checkAdminPass()" style="flex:1;justify-content:center">Unlock</button>
+      <button class="btn btn-outline" onclick="closeAdminPassModal()" style="flex:1;justify-content:center">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminPanel">
+  <div class="admin-panel">
+    <h2><i class="fas fa-shield-alt"></i> Admin Panel</h2>
+    <div class="admin-group"><label>Profile Name</label><input id="adm_name" value="UG RIFAT"></div>
+    <div class="admin-group"><label>Subtitle</label><input id="adm_subtitle" value="Gamer • Content Creator • Designer"></div>
+    <div class="admin-group"><label>Tagline</label><input id="adm_tagline" value="Mahi Ahmed Rifat — Class 08 (2025), Natore Zilla, BD"></div>
+    <div class="admin-group"><label>Profile Image URL</label><input id="adm_profileImg" value="https://iili.io/K8frIfV.jpg"></div>
+    <div class="admin-group"><label>Full Name</label><input id="adm_fullname" value="Mahi Ahmed Rifat"></div>
+    <div class="admin-group"><label>Gamer Tag</label><input id="adm_gamertag" value="UG RIFAT"></div>
+    <div class="admin-group"><label>Age</label><input id="adm_age" value="14+"></div>
+    <div class="admin-group"><label>Class</label><input id="adm_class" value="Class 08 (2025), Lalore High School"></div>
+    <div class="admin-group"><label>Location</label><input id="adm_location" value="Natore Zilla, BD"></div>
+    <div class="admin-group"><label>Email</label><input id="adm_email" value="mahiahmed1418@gmail.com"></div>
+    <div class="admin-group"><label>Phone</label><input id="adm_phone" value="01595257722"></div>
+    <div class="admin-group"><label>Free Fire ID</label><input id="adm_ffid" value="6111000130"></div>
+    <div class="admin-group"><label>Free Fire Profile Image URL</label><input id="adm_ffimg" value="https://iili.io/K8fPhe1.png"></div>
+    <div class="admin-group"><label>Gaming Device</label><input id="adm_device" value="Infinix XPAD 20"></div>
+    <div class="admin-group"><label>Device Specs</label><input id="adm_specs" value="Helio G88 | 6GB RAM / 128GB | Android 15"></div>
+    <div class="admin-group"><label>Weapon 1 Name</label><input id="adm_w1name" value="Woodpecker"></div>
+    <div class="admin-group"><label>Weapon 1 Image</label><input id="adm_w1img" value="https://iili.io/K8froWx.jpg"></div>
+    <div class="admin-group"><label>Weapon 2 Name</label><input id="adm_w2name" value="M590"></div>
+    <div class="admin-group"><label>Weapon 2 Image</label><input id="adm_w2img" value="https://iili.io/K8frxiQ.jpg"></div>
+    <div class="admin-group"><label>Weapon 3 Name</label><input id="adm_w3name" value="AC80"></div>
+    <div class="admin-group"><label>Weapon 3 Image</label><input id="adm_w3img" value="https://iili.io/K8f6jVf.jpg"></div>
+    <div class="admin-group"><label>Weapon 4 Name</label><input id="adm_w4name" value="Trogon"></div>
+    <div class="admin-group"><label>Weapon 4 Image</label><input id="adm_w4img" value="https://iili.io/K8f61SI.jpg"></div>
+    <div class="admin-group"><label>TikTok Username</label><input id="adm_tiktokUser" value="Aura RIFAT"></div>
+    <div class="admin-group"><label>TikTok Handle</label><input id="adm_tiktokHandle" value="@aura_99rifat"></div>
+    <div class="admin-group"><label>TikTok Followers</label><input id="adm_tiktokFollowers" value="333+"></div>
+    <div class="admin-group"><label>TikTok Viral</label><input id="adm_tiktokViral" value="2.5k+ views"></div>
+    <div class="admin-group"><label>TikTok Link</label><input id="adm_tiktokLink" value="https://www.tiktok.com/@aura_99rifat"></div>
+    <div class="admin-group"><label>Instagram Handle</label><input id="adm_instaHandle" value="@rifat_99aura"></div>
+    <div class="admin-group"><label>Instagram Link</label><input id="adm_instaLink" value="https://www.instagram.com/rifat99_aura"></div>
+    <div class="admin-group"><label>WhatsApp Link</label><input id="adm_waLink" value="https://wa.me/8801595257722"></div>
+    <div class="admin-group"><label>Freelance Experience</label><input id="adm_freelanceExp" value="1+ Year"></div>
+    <div class="admin-group"><label>Skills (comma separated)</label><input id="adm_skills" value="Graphic Design,App Development,T-shirt Design,Thumbnail Making"></div>
+    <div class="admin-group"><label>Fav Subject</label><input id="adm_favSubject" value="English"></div>
+    <div class="admin-group"><label>Class Rank</label><input id="adm_classRank" value="Top ?"></div>
+    <div class="admin-group"><label>Hobbies (comma separated)</label><input id="adm_hobbies" value="Tournament Player,Reading comics book"></div>
+    <div class="admin-group"><label>Relationship Status</label><input id="adm_relationship" value="Single 😌"></div>
+    <div class="admin-actions">
+      <button class="btn btn-primary" onclick="saveAdmin()"><i class="fas fa-save"></i> Save Changes</button>
+      <button class="btn btn-outline" onclick="closeAdmin()"><i class="fas fa-times"></i> Close</button>
+      <button class="btn btn-outline" onclick="resetAdmin()" style="border-color:#ff4757;color:#ff4757"><i class="fas fa-undo"></i> Reset Default</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT (hidden until name entered) -->
+<main id="mainContent" style="display:none">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-img-wrap anim zoom">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <img src="https://iili.io/K8frIfV.jpg" alt="UG RIFAT" class="hero-img" id="heroImg">
+    </div>
+    <div class="subtitle anim" id="heroSubtitle">Gamer • Content Creator • Designer</div>
+    <h1 class="anim" id="heroName">UG RIFAT</h1>
+    <p class="tagline anim" id="heroTagline">Mahi Ahmed Rifat — Class 08 (2025), Natore Zilla, BD</p>
+    <div class="hero-btns anim">
+      <a href="https://wa.me/8801595257722" target="_blank" class="btn btn-primary" id="heroWaBtn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <button class="btn btn-outline" onclick="copyFFID()"><i class="fas fa-copy"></i> Copy Free Fire ID</button>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL INFO -->
+<section id="info">
+  <div class="container">
+    <h2 class="section-title anim"><span>Personal Information</span></h2>
+    <div class="info-grid" id="infoGrid">
+      <div class="glass info-card anim"><div class="label">Name</div><div class="value" id="infoName">Mahi Ahmed Rifat</div></div>
+      <div class="glass info-card anim"><div class="label">Gamer Tag</div><div class="value" id="infoTag">UG RIFAT</div></div>
+      <div class="glass info-card anim"><div class="label">Age</div><div class="value" id="infoAge">14+</div></div>
+      <div class="glass info-card anim"><div class="label">Class</div><div class="value" id="infoClass">Class 08 (2025), Lalore High School</div></div>
+      <div class="glass info-card anim"><div class="label">Location</div><div class="value" id="infoLocation">Natore Zilla, BD</div></div>
+      <div class="glass info-card anim"><div class="label">Email</div><div class="value" id="infoEmail">mahiahmed1418@gmail.com</div></div>
+      <div class="glass info-card anim"><div class="label">Phone</div><div class="value" id="infoPhone">01595257722</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMING -->
+<section id="gaming" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title anim"><span>Gaming Profile</span></h2>
+    <div class="gaming-grid">
+      <div class="gaming-img-wrap anim slide-left">
+        <img src="https://iili.io/K8fPhe1.png" alt="Free Fire Profile" class="gaming-img" id="gamingImg">
+      </div>
+      <div class="gaming-info anim slide-right">
+        <div class="glass info-row"><span class="label">Game</span><span class="val">Free Fire</span></div>
+        <div class="glass info-row"><span class="label">Device</span><span class="val" id="gamingDevice">Infinix XPAD 20</span></div>
+        <div class="glass info-row"><span class="label">Specs</span><span class="val" id="gamingSpecs">Helio G88 | 6GB RAM / 128GB | Android 15</span></div>
+        <div class="glass info-row"><span class="label">Free Fire ID</span><span class="val" id="gamingFFID">6111000130</span></div>
+        <button class="btn btn-outline" onclick="copyFFID()" style="align-self:flex-start;margin-top:8px"><i class="fas fa-copy"></i> Copy ID</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEAPONS -->
+<section id="weapons">
+  <div class="container">
+    <h2 class="section-title anim"><span>Most Used Weapons</span></h2>
+    <div class="weapons-grid" id="weaponsGrid">
+      <div class="glass weapon-card anim zoom"><div class="weapon-card-inner"><img id="w1img" src="https://iili.io/K8froWx.jpg" alt="Woodpecker"><div class="weapon-name" id="w1name">Woodpecker</div></div></div>
+      <div class="glass weapon-card anim zoom"><div class="weapon-card-inner"><img id="w2img" src="https://iili.io/K8frxiQ.jpg" alt="M590"><div class="weapon-name" id="w2name">M590</div></div></div>
+      <div class="glass weapon-card anim zoom"><div class="weapon-card-inner"><img id="w3img" src="https://iili.io/K8f6jVf.jpg" alt="AC80"><div class="weapon-name" id="w3name">AC80</div></div></div>
+      <div class="glass weapon-card anim zoom"><div class="weapon-card-inner"><img id="w4img" src="https://iili.io/K8f61SI.jpg" alt="Trogon"><div class="weapon-name" id="w4name">Trogon</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title anim"><span>Social Media</span></h2>
+    <div class="social-grid">
+      <div class="glass social-card anim">
+        <i class="fab fa-tiktok"></i>
+        <h3 id="tiktokUser">Aura RIFAT</h3>
+        <div class="handle" id="tiktokHandle">@aura_99rifat</div>
+        <div class="stats"><span id="tiktokFollowers">333+</span> followers &bull; <span id="tiktokViral">2.5k+ views</span> viral</div>
+        <a href="https://www.tiktok.com/@aura_99rifat" target="_blank" class="btn btn-outline btn-sm" id="tiktokLink"><i class="fab fa-tiktok"></i> Follow</a>
+      </div>
+      <div class="glass social-card anim">
+        <i class="fab fa-instagram"></i>
+        <h3>Instagram</h3>
+        <div class="handle" id="instaHandle">@rifat_99aura</div>
+        <div class="stats">Follow for updates</div>
+        <a href="https://www.instagram.com/rifat99_aura" target="_blank" class="btn btn-outline btn-sm" id="instaLink"><i class="fab fa-instagram"></i> Follow</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREELANCING -->
+<section id="freelance">
+  <div class="container">
+    <h2 class="section-title anim"><span>Freelancing</span></h2>
+    <div style="text-align:center" class="anim">
+      <div class="glass" style="display:inline-block;padding:20px 40px;margin-bottom:24px">
+        <div style="color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:2px;margin-bottom:4px">EXPERIENCE</div>
+        <div style="font-size:1.8rem;font-weight:700;font-family:'Orbitron',sans-serif" id="freelanceExp">1+ Year</div>
+      </div>
+    </div>
+    <div class="skills-wrap anim" id="skillsWrap">
+      <div class="skill-badge">Graphic Design</div>
+      <div class="skill-badge">App Development</div>
+      <div class="skill-badge">T-shirt Design</div>
+      <div class="skill-badge">Thumbnail Making</div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT LIFE -->
+<section id="student" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title anim"><span>Student Life</span></h2>
+    <div class="student-grid" id="studentGrid">
+      <div class="flip-card anim">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="label">Favorite Subject</div><div class="val" id="favSubject">English</div></div>
+          <div class="flip-back"><div style="font-size:2rem;margin-bottom:8px">📚</div><div>Love for learning!</div></div>
+        </div>
+      </div>
+      <div class="flip-card anim">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="label">Class Rank</div><div class="val" id="classRank">Top ?</div></div>
+          <div class="flip-back"><div style="font-size:2rem;margin-bottom:8px">🏆</div><div>Always improving!</div></div>
+        </div>
+      </div>
+      <div class="flip-card anim">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="label">Hobbies</div><div class="val" id="hobbies">Tournament Player<br>Reading comics book</div></div>
+          <div class="flip-back"><div style="font-size:2rem;margin-bottom:8px">🎮</div><div>Play hard, learn hard!</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title anim"><span>Get In Touch</span></h2>
+    <div class="contact-grid anim">
+      <div class="glass contact-card">
+        <i class="fas fa-phone"></i>
+        <h4>Phone</h4>
+        <p id="contactPhone">01595257722</p>
+      </div>
+      <div class="glass contact-card">
+        <i class="fab fa-whatsapp"></i>
+        <h4>WhatsApp</h4>
+        <a href="https://wa.me/8801595257722" target="_blank" style="color:var(--cyan);text-decoration:none" id="contactWa">Chat Now</a>
+      </div>
+      <div class="glass contact-card">
+        <i class="fas fa-envelope"></i>
+        <h4>Email</h4>
+        <p id="contactEmail">mahiahmed1418@gmail.com</p>
+      </div>
+    </div>
+    <div class="contact-form anim">
+      <div class="form-group">
+        <input type="text" id="cf_name" placeholder=" " required>
+        <label>Your Name</label>
+      </div>
+      <div class="form-group">
+        <input type="email" id="cf_email" placeholder=" " required>
+        <label>Your Email</label>
+      </div>
+      <div class="form-group">
+        <textarea id="cf_msg" rows="4" placeholder=" " required style="resize:none"></textarea>
+        <label>Message</label>
+      </div>
+      <button class="btn btn-primary" onclick="sendMsg(this)" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEWER LIST -->
+<section id="viewers" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title anim"><span>Viewer List</span></h2>
+    <div class="viewer-chips anim" id="viewerChips"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-icons">
+    <a href="https://www.tiktok.com/@aura_99rifat" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.instagram.com/rifat99_aura" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/8801595257722" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div style="color:var(--text2);font-size:.85rem;margin-bottom:8px" id="footerStatus">Single 😌</div>
+  <div style="color:var(--text2);font-size:.8rem">&copy; 2025 UG RIFAT | All Rights Reserved</div>
+</footer>
+
+</main>
+
+<script>
+// ===================== DATA STORE =====================
+const DEFAULT_DATA = {
+  name:'UG RIFAT', subtitle:'Gamer • Content Creator • Designer',
+  tagline:'Mahi Ahmed Rifat — Class 08 (2025), Natore Zilla, BD',
+  profileImg:'https://iili.io/K8frIfV.jpg',
+  fullname:'Mahi Ahmed Rifat', gamertag:'UG RIFAT', age:'14+',
+  class_info:'Class 08 (2025), Lalore High School', location:'Natore Zilla, BD',
+  email:'mahiahmed1418@gmail.com', phone:'01595257722', ffid:'6111000130',
+  ffimg:'https://iili.io/K8fPhe1.png', device:'Infinix XPAD 20',
+  specs:'Helio G88 | 6GB RAM / 128GB | Android 15',
+  w1name:'Woodpecker', w1img:'https://iili.io/K8froWx.jpg',
+  w2name:'M590', w2img:'https://iili.io/K8frxiQ.jpg',
+  w3name:'AC80', w3img:'https://iili.io/K8f6jVf.jpg',
+  w4name:'Trogon', w4img:'https://iili.io/K8f61SI.jpg',
+  tiktokUser:'Aura RIFAT', tiktokHandle:'@aura_99rifat',
+  tiktokFollowers:'333+', tiktokViral:'2.5k+ views',
+  tiktokLink:'https://www.tiktok.com/@aura_99rifat',
+  instaHandle:'@rifat_99aura', instaLink:'https://www.instagram.com/rifat99_aura',
+  waLink:'https://wa.me/8801595257722', freelanceExp:'1+ Year',
+  skills:'Graphic Design,App Development,T-shirt Design,Thumbnail Making',
+  favSubject:'English', classRank:'Top ?',
+  hobbies:'Tournament Player,Reading comics book',
+  relationship:'Single 😌'
+};
+
+function getData(){
+  const saved = localStorage.getItem('ug_rifat_data');
+  return saved ? JSON.parse(saved) : {...DEFAULT_DATA};
+}
+function saveData(d){ localStorage.setItem('ug_rifat_data', JSON.stringify(d)); }
+
+// ===================== APPLY DATA TO PAGE =====================
+function applyData(){
+  const d = getData();
+  // Hero
+  document.getElementById('heroImg').src = d.profileImg;
+  document.getElementById('heroName').textContent = d.name;
+  document.getElementById('heroSubtitle').textContent = d.subtitle;
+  document.getElementById('heroTagline').textContent = d.tagline;
+  document.getElementById('heroWaBtn').href = d.waLink;
+  // Info
+  document.getElementById('infoName').textContent = d.fullname;
+  document.getElementById('infoTag').textContent = d.gamertag;
+  document.getElementById('infoAge').textContent = d.age;
+  document.getElementById('infoClass').textContent = d.class_info;
+  document.getElementById('infoLocation').textContent = d.location;
+  document.getElementById('infoEmail').textContent = d.email;
+  document.getElementById('infoPhone').textContent = d.phone;
+  // Gaming
+  document.getElementById('gamingImg').src = d.ffimg;
+  document.getElementById('gamingDevice').textContent = d.device;
+  document.getElementById('gamingSpecs').textContent = d.specs;
+  document.getElementById('gamingFFID').textContent = d.ffid;
+  // Weapons
+  document.getElementById('w1name').textContent = d.w1name;
+  document.getElementById('w1img').src = d.w1img;
+  document.getElementById('w2name').textContent = d.w2name;
+  document.getElementById('w2img').src = d.w2img;
+  document.getElementById('w3name').textContent = d.w3name;
+  document.getElementById('w3img').src = d.w3img;
+  document.getElementById('w4name').textContent = d.w4name;
+  document.getElementById('w4img').src = d.w4img;
+  // Social
+  document.getElementById('tiktokUser').textContent = d.tiktokUser;
+  document.getElementById('tiktokHandle').textContent = d.tiktokHandle;
+  document.getElementById('tiktokFollowers').textContent = d.tiktokFollowers;
+  document.getElementById('tiktokViral').textContent = d.tiktokViral;
+  document.getElementById('tiktokLink').href = d.tiktokLink;
+  document.getElementById('instaHandle').textContent = d.instaHandle;
+  document.getElementById('instaLink').href = d.instaLink;
+  // Contact
+  document.getElementById('contactPhone').textContent = d.phone;
+  document.getElementById('contactWa').href = d.waLink;
+  document.getElementById('contactEmail').textContent = d.email;
+  // Freelance
+  document.getElementById('freelanceExp').textContent = d.freelanceExp;
+  const sw = document.getElementById('skillsWrap');
+  sw.innerHTML = d.skills.split(',').map(s => '<div class="skill-badge">'+s.trim()+'</div>').join('');
+  // Student
+  document.getElementById('favSubject').textContent = d.favSubject;
+  document.getElementById('classRank').textContent = d.classRank;
+  document.getElementById('hobbies').innerHTML = d.hobbies.split(',').map(h=>h.trim()).join('<br>');
+  // Footer
+  document.getElementById('footerStatus').textContent = d.relationship;
+  // Nav logo
+  document.querySelector('.nav-logo').textContent = d.name;
+}
+
+// ===================== VIEWER SYSTEM =====================
+function getViewers(){
+  const v = localStorage.getItem('ug_viewers');
+  return v ? JSON.parse(v) : ['Rifat'];
+}
+function saveViewers(v){ localStorage.setItem('ug_viewers', JSON.stringify(v)); }
+function renderViewers(){
+  const chips = document.getElementById('viewerChips');
+  const viewers = getViewers();
+  chips.innerHTML = viewers.map((name, i) => {
+    const isRifat = name === 'Rifat';
+    return '<div class="viewer-chip" style="animation-delay:'+i*0.08+'s"' +
+      (isRifat ? ' id="rifatChip" onmousedown="startHold(event)" ontouchstart="startHold(event)" onmouseup="endHold()" onmouseleave="endHold()" ontouchend="endHold()" ontouchcancel="endHold()"' : '') +
+      '>'+name+'</div>';
+  }).join('');
+}
+
+// ===================== NAME MODAL =====================
+function submitName(){
+  const input = document.getElementById('nameInput');
+  const err = document.getElementById('nameError');
+  const name = input.value.trim();
+  if(!name){ err.textContent='Please enter your name'; return; }
+  const words = name.split(/\s+/);
+  if(words.length > 4){ err.textContent='Maximum 4 words allowed'; return; }
+  err.textContent='';
+  localStorage.setItem('ug_visitor_name', name);
+  const viewers = getViewers();
+  if(!viewers.includes(name)){ viewers.push(name); saveViewers(viewers); }
+  document.getElementById('nameModal').style.display='none';
+  document.getElementById('mainContent').style.display='block';
+  renderViewers();
+  setTimeout(initAnims, 100);
+}
+document.getElementById('nameInput').addEventListener('keydown', function(e){
+  if(e.key==='Enter') submitName();
+});
+
+// Check if already visited
+(function(){
+  const savedName = localStorage.getItem('ug_visitor_name');
+  if(savedName){
+    document.getElementById('nameModal').style.display='none';
+    document.getElementById('mainContent').style.display='block';
+    renderViewers();
+    setTimeout(initAnims, 100);
+  }
+  applyData();
+})();
+
+// ===================== COPY FFID =====================
+function copyFFID(){
+  const d = getData();
+  navigator.clipboard.writeText(d.ffid).then(()=>showToast('ID Copied!')).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=d.ffid;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('ID Copied!');
+  });
+}
+
+// ===================== TOAST =====================
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ===================== NAV =====================
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('active');
+}
+
+// ===================== SCROLL ANIMATIONS =====================
+function initAnims(){
+  const els=document.querySelectorAll('.anim');
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'), i*60);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+}
+
+// ===================== RIPPLE EFFECT =====================
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('.btn');
+  if(!btn)return;
+  const r=document.createElement('span');r.classList.add('ripple');
+  const rect=btn.getBoundingClientRect();
+  r.style.left=(e.clientX-rect.left)+'px';
+  r.style.top=(e.clientY-rect.top)+'px';
+  r.style.width=r.style.height=Math.max(rect.width,rect.height)+'px';
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+});
+
+// ===================== 3D TILT ON WEAPON CARDS =====================
+document.querySelectorAll('.weapon-card').forEach(card=>{
+  card.addEventListener('mousemove',function(e){
+    const rect=this.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5;
+    const y=(e.clientY-rect.top)/rect.height-.5;
+    this.querySelector('.weapon-card-inner').style.transform='rotateY('+x*20+'deg) rotateX('+(-y*20)+'deg)';
+  });
+  card.addEventListener('mouseleave',function(){
+    this.querySelector('.weapon-card-inner').style.transform='rotateY(0) rotateX(0)';
+  });
+});
+
+// ===================== CONTACT FORM =====================
+function sendMsg(btn){
+  const n=document.getElementById('cf_name').value.trim();
+  const em=document.getElementById('cf_email').value.trim();
+  const msg=document.getElementById('cf_msg').value.trim();
+  if(!n||!em||!msg){showToast('Please fill all fields');return;}
+  showToast('Message sent! (Demo)');
+  document.getElementById('cf_name').value='';
+  document.getElementById('cf_email').value='';
+  document.getElementById('cf_msg').value='';
+}
+
+// ===================== ADMIN: LONG PRESS ON "Rifat" CHIP =====================
+let holdTimer=null;
+function startHold(e){
+  e.preventDefault();
+  holdTimer=setTimeout(()=>{
+    document.getElementById('adminPassModal').classList.add('active');
+    document.getElementById('adminPassInput').value='';
+    document.getElementById('adminPassError').textContent='';
+    setTimeout(()=>document.getElementById('adminPassInput').focus(),200);
+  },7000);
+}
+function endHold(){
+  if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+}
+function closeAdminPassModal(){
+  document.getElementById('adminPassModal').classList.remove('active');
+}
+function checkAdminPass(){
+  const pw=document.getElementById('adminPassInput').value;
+  if(pw==='Rifat99_aura#@'){
+    closeAdminPassModal();
+    openAdmin();
+  } else {
+    document.getElementById('adminPassError').textContent='Wrong password!';
+  }
+}
+document.getElementById('adminPassInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter') checkAdminPass();
+});
+
+// ===================== ADMIN PANEL =====================
+function openAdmin(){
+  const d=getData();
+  const fields=Object.keys(DEFAULT_DATA);
+  fields.forEach(f=>{
+    const el=document.getElementById('adm_'+f);
+    if(el) el.value=d[f]||DEFAULT_DATA[f];
+  });
+  // handle class_info mapping
+  document.getElementById('adm_class').value = d.class_info || DEFAULT_DATA.class_info;
+  document.getElementById('adminPanel').classList.add('active');
+}
+function closeAdmin(){
+  document.getElementById('adminPanel').classList.remove('active');
+}
+function saveAdmin(){
+  const d={};
+  Object.keys(DEFAULT_DATA).forEach(f=>{
+    if(f==='class_info'){
+      d[f]=document.getElementById('adm_class').value;
+    } else {
+      const el=document.getElementById('adm_'+f);
+      d[f]=el?el.value:DEFAULT_DATA[f];
+    }
+  });
+  saveData(d);
+  applyData();
+  showToast('Changes saved!');
+  closeAdmin();
+}
+function resetAdmin(){
+  if(confirm('Reset all data to default?')){
+    localStorage.removeItem('ug_rifat_data');
+    applyData();
+    openAdmin();
+    showToast('Reset to default!');
+  }
+}
+</script>
+</body>
+</html>
